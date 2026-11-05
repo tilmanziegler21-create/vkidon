@@ -55,7 +55,7 @@ const VARIANTS: readonly PreviewVariant[] = [
     id: "sample-mint",
     sku: "SAMPLE-MINT",
     brand: "SAMPLE",
-    line: "Mint Sample Line For Wrapping",
+    line: "Mint",
     name: "Mint",
     flavor: "Mint",
     category: "pouch",

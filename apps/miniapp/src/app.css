@@ -25,10 +25,14 @@ body {
 }
 
 .vk-banner {
+  align-self: flex-start;
   margin: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--vk-border);
   color: var(--vk-text-secondary);
-  font-size: 13px;
-  line-height: 1.4;
+  font-size: 12px;
+  line-height: 1.35;
 }
 
 .vk-back {
@@ -46,13 +50,46 @@ body {
 }
 
 .vk-product-hero .vk-image {
+  height: 188px;
+  aspect-ratio: auto;
   background:
     radial-gradient(55% 32% at 50% 84%, rgba(240, 19, 36, 0.32), transparent 72%),
     linear-gradient(180deg, #17171b, #0c0c0e);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
 .vk-product-hero .vk-image img {
   transform: translateY(-6%);
+}
+
+.vk-hero-home {
+  padding: 12px 14px;
+}
+
+.vk-hero-home .vk-mark {
+  width: 56px;
+  height: 56px;
+}
+
+.vk-hero-home .vk-hero-title {
+  min-height: calc(1.15em * 2);
+}
+
+.vk-hero-home p {
+  margin: 6px 0 10px;
+}
+
+.vk-buy-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 calc(var(--vk-space) * -1) -28px;
+  padding: 12px var(--vk-space);
+  background: var(--vk-bg);
+  border-top: 1px solid var(--vk-border);
 }
 
 .vk-hero-title,
@@ -81,7 +118,11 @@ body {
 }
 
 .vk-float-card-stage .vk-image img {
-  transform: translateY(-8%);
+  animation-name: vk-product-float;
+  animation-duration: var(--vk-card-time, 5.4s);
+  animation-delay: var(--vk-card-phase, 0s);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
 }
 
 .vk-float-card-glow,
@@ -105,6 +146,40 @@ body {
   height: 12px;
   background: rgba(0, 0, 0, 0.62);
   filter: blur(5px);
+  animation-name: vk-product-shadow;
+  animation-duration: var(--vk-card-time, 5.4s);
+  animation-delay: var(--vk-card-phase, 0s);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.vk-float-card.is-paused .vk-float-card-stage img,
+.vk-float-card.is-paused .vk-float-card-shadow,
+.vk-float-card.is-off .vk-float-card-stage img,
+.vk-float-card.is-off .vk-float-card-shadow {
+  animation-play-state: paused;
+}
+
+@keyframes vk-product-float {
+  0%,
+  100% {
+    transform: translate3d(0, calc(-8% - 4px), 0);
+  }
+  50% {
+    transform: translate3d(0, calc(-8% + 4px), 0);
+  }
+}
+
+@keyframes vk-product-shadow {
+  0%,
+  100% {
+    transform: scaleX(0.78);
+    opacity: 0.28;
+  }
+  50% {
+    transform: scaleX(1);
+    opacity: 0.72;
+  }
 }
 
 @keyframes vk-fade {
@@ -208,6 +283,9 @@ body {
 }
 
 .vk-cart-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -232,11 +310,9 @@ body {
 
 @keyframes vk-page-in {
   from {
-    opacity: 0;
-    transform: translateY(5px);
+    transform: translateY(6px);
   }
   to {
-    opacity: 1;
     transform: none;
   }
 }
@@ -312,7 +388,7 @@ body {
 
 .vk-float-stage {
   position: relative;
-  height: clamp(188px, 62vw, 268px);
+  height: clamp(168px, 48vw, 204px);
   overflow: hidden;
   border-radius: 22px;
   background:
@@ -388,9 +464,9 @@ body {
 }
 
 .vk-can-mint {
-  left: 0;
-  top: 26%;
-  width: 48%;
+  left: 5%;
+  top: 24%;
+  width: 42%;
   z-index: 2;
 }
 
@@ -399,9 +475,9 @@ body {
 }
 
 .vk-can-berry {
-  left: 31%;
-  top: 0;
-  width: 38%;
+  left: 33%;
+  top: 2%;
+  width: 34%;
   z-index: 1;
   --vk-float-time: 6.3s;
   --vk-float-delay: -2.4s;
@@ -416,9 +492,9 @@ body {
 }
 
 .vk-can-citrus {
-  right: 0;
-  top: 24%;
-  width: 48%;
+  right: 5%;
+  top: 22%;
+  width: 42%;
   z-index: 2;
   --vk-float-time: 4.8s;
   --vk-float-delay: -1.7s;
@@ -486,7 +562,7 @@ body {
 
 @media (max-height: 700px) {
   .vk-float-stage {
-    height: 176px;
+    height: 156px;
   }
 }
 
@@ -495,10 +571,20 @@ body {
   .vk-can-shadow,
   .vk-can-glow,
   .vk-float-card,
+  .vk-float-card-stage .vk-image img,
+  .vk-float-card-shadow,
   .vk-hero-title,
   .vk-hero .vk-mark {
     animation: none;
   }
+}
+
+[data-theme="light"] .vk-float-card-stage,
+[data-theme="light"] .vk-product-hero .vk-image,
+[data-theme="light"] .vk-line-image .vk-image {
+  box-shadow:
+    0 12px 28px rgba(20, 16, 24, 0.14),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16);
 }
 
 .vk-float-stage.is-paused img,

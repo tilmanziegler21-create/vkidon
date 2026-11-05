@@ -17,7 +17,6 @@ export function cardSpecs(variant: PreviewVariant, t: TFunction): string[] {
     specs.push(t("catalog.pouchesCount", { count: variant.pouchesPerCan }));
   }
   if (variant.format) specs.push(variant.format);
-  if (specs.length === 0) specs.push(t("common.notSpecified"));
   return specs;
 }
 
@@ -35,6 +34,7 @@ export function OfferCard({
   onOpen: () => void;
 }) {
   const stock = item.offer.available;
+  const pending = item.offer.priceCents === null || stock === null;
   const inStock = stock !== null && stock > 0;
   return (
     <FloatingProductCard
@@ -45,9 +45,11 @@ export function OfferCard({
       imageAlt={item.variant.brand}
       emptyImageLabel={t("common.notSpecified")}
       specs={cardSpecs(item.variant, t)}
-      price={item.offer.priceCents === null ? t("common.notSpecified") : formatEuro(item.offer.priceCents, locale)}
-      availability={stock === null ? t("common.notSpecified") : inStock ? t("catalog.inStockLabel") : t("catalog.outOfStock")}
+      price={item.offer.priceCents === null ? "" : formatEuro(item.offer.priceCents, locale)}
+      availability={stock === null ? "" : inStock ? t("catalog.inStockLabel") : t("catalog.outOfStock")}
       available={inStock}
+      pending={pending}
+      pendingLabel={t("common.pendingData")}
       index={index}
       onOpen={onOpen}
     />

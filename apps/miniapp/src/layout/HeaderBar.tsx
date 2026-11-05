@@ -1,6 +1,6 @@
 import { CITIES } from "@vkidon/domain";
 import { AppHeader, IconButton } from "@vkidon/ui";
-import { Moon, Sun } from "lucide-react";
+import { ChevronDown, Moon, Sun } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { cityLogos } from "../brand";
 import { usePreferences } from "../preferences";
@@ -28,7 +28,8 @@ export function HeaderBar() {
       logo={<img className="vk-mark" src={cityLogos[cityId]} alt="" width={36} height={36} />}
       subtitle={
         <button type="button" className="vk-header-city" onClick={openCity}>
-          {CITIES[cityId].name}
+          <span>{CITIES[cityId].name}</span>
+          <ChevronDown size={14} strokeWidth={1.75} aria-hidden="true" />
         </button>
       }
       actions={

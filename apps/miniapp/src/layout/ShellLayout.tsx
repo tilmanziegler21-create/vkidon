@@ -1,5 +1,5 @@
 import { LOCALES, type Locale } from "@vkidon/domain";
-import { AppShell, BottomSheet } from "@vkidon/ui";
+import { AppShell, BottomSheet, useToast } from "@vkidon/ui";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Outlet, useLocation } from "react-router";
@@ -22,7 +22,12 @@ export function ShellLayout() {
   const setLocale = usePreferences((state) => state.setLocale);
   const [cityOpen, setCityOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
+  const toast = useToast();
   useTelegramViewport();
+
+  useEffect(() => {
+    toast.clear();
+  }, [location.pathname, toast]);
 
   useEffect(() => {
     void ensureSession();

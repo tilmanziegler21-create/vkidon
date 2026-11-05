@@ -34,7 +34,7 @@
   },
   "catalog": {
     "title": "Katalog",
-    "preview": "Testkarten für die Bildschirmprüfung. Das ist weder Lager noch Verkauf.",
+    "preview": "Demo. Kein Lager und kein Verkauf.",
     "search": "Suche",
     "searchPlaceholder": "Marke, Linie, Geschmack, SKU",
     "all": "Alle Produkte",
@@ -80,7 +80,7 @@
     "title": "Warenkorb",
     "emptyTitle": "Warenkorb ist leer",
     "emptyText": "Artikel der gewählten Stadt bleiben getrennt und werden nicht mit anderen Städten vermischt.",
-    "preview": "Preise sind Testdaten und gelten getrennt für die Stadt.",
+    "preview": "Demo. Testpreise.",
     "remove": "Entfernen",
     "total": "Summe",
     "checkout": "Weiter",
@@ -96,6 +96,7 @@
     "timeMissing": "Die verfügbare Zeit ist nicht eingerichtet.",
     "payment": "Zahlung",
     "paymentMissing": "Keine Zahlungsart ist verbunden.",
+    "notReady": "Bestätigen ist geschlossen, bis Ort, Zeit und Zahlung festgelegt sind.",
     "total": "Summe",
     "submit": "Bestätigen",
     "notSavedTitle": "Bestellung wurde nicht gespeichert",
@@ -144,9 +145,9 @@
     "themeDark": "Dunkel",
     "themeLight": "Hell",
     "supportTitle": "Support",
-    "supportText": "Hilfe zur Bestellung läuft über den Bot: /help.",
+    "supportText": "Fragen zur Bestellung können mit /help an den Bot gesendet werden.",
     "notificationsTitle": "Mitteilungen",
-    "notificationsText": "Der Server stellt eine Mitteilung in die Warteschlange. Der Bot sendet sie, wenn ein Token gesetzt ist. In der App gibt es keinen Feed. Ein Sendefehler storniert die Bestellung nicht."
+    "notificationsText": "Nachrichten zur Bestellung kommen im Bot an, wenn er verbunden ist. Die App hat keinen eigenen Feed."
   },
   "admin": {
     "title": "Admin",
@@ -177,6 +178,7 @@
     "confirm": "Bestätigen",
     "selected": "Ausgewählt",
     "notSpecified": "Nicht angegeben",
+    "pendingData": "Angaben folgen",
     "clear": "Leeren",
     "retry": "Wiederholen"
   },

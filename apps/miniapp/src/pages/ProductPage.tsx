@@ -63,34 +63,22 @@ export function ProductPage() {
   }
 
   const { variant, offer } = item;
-  const value = (text: string | null) => text ?? t("common.notSpecified");
+  const pending = offer.priceCents === null || offer.available === null;
   const rows = [
-    {
-      label: t("product.nicotinePouch"),
-      value:
-        variant.nicotineMgPerPouch === null
-          ? t("common.notSpecified")
-          : t("catalog.mgPerPouch", { value: variant.nicotineMgPerPouch }),
-    },
-    {
-      label: t("product.nicotineGram"),
-      value:
-        variant.nicotineMgPerG === null
-          ? t("common.notSpecified")
-          : t("catalog.mgPerG", { value: variant.nicotineMgPerG }),
-    },
-    {
-      label: t("product.pouches"),
-      value: variant.pouchesPerCan === null ? t("common.notSpecified") : t("catalog.pouchesCount", { count: variant.pouchesPerCan }),
-    },
-    {
-      label: t("product.weight"),
-      value: variant.netWeightG === null ? t("common.notSpecified") : t("catalog.weight", { value: variant.netWeightG }),
-    },
-    { label: t("product.format"), value: value(variant.format) },
-    { label: t("product.flavor"), value: value(variant.flavor) },
+    variant.nicotineMgPerPouch === null
+      ? null
+      : { label: t("product.nicotinePouch"), value: t("catalog.mgPerPouch", { value: variant.nicotineMgPerPouch }) },
+    variant.nicotineMgPerG === null
+      ? null
+      : { label: t("product.nicotineGram"), value: t("catalog.mgPerG", { value: variant.nicotineMgPerG }) },
+    variant.pouchesPerCan === null
+      ? null
+      : { label: t("product.pouches"), value: t("catalog.pouchesCount", { count: variant.pouchesPerCan }) },
+    variant.netWeightG === null ? null : { label: t("product.weight"), value: t("catalog.weight", { value: variant.netWeightG }) },
+    variant.format ? { label: t("product.format"), value: variant.format } : null,
+    variant.flavor ? { label: t("product.flavor"), value: variant.flavor } : null,
     { label: t("product.sku"), value: variant.sku },
-  ];
+  ].filter((row): row is { label: string; value: string } => row !== null);
 
   return (
     <>
@@ -102,7 +90,7 @@ export function ProductPage() {
       <div>
         <p className="vk-product-brand">{variant.brand}</p>
         <h1 className="vk-page-title">{variant.line}</h1>
-        <p className="vk-product-variant">{variant.name}</p>
+        {variant.name !== variant.line ? <p className="vk-product-variant">{variant.name}</p> : null}
       </div>
       <dl className="vk-specs">
         {rows.map((row) => (
@@ -112,35 +100,40 @@ export function ProductPage() {
           </div>
         ))}
       </dl>
-      <div className="vk-product-buy">
-        <PriceDisplay amount={offer.priceCents === null ? t("common.notSpecified") : formatEuro(offer.priceCents, locale)} />
-        <span className={offer.available != null && offer.available > 0 ? "vk-stock" : "vk-stock is-out"}>
-          {offer.available == null
-            ? t("common.notSpecified")
-            : offer.available > 0
-              ? t("catalog.inStockLabel")
-              : t("catalog.outOfStock")}
-        </span>
+      <div className="vk-buy-bar">
+        {pending ? (
+          <p className="vk-pending">{t("common.pendingData")}</p>
+        ) : (
+          <div className="vk-product-buy">
+            <PriceDisplay amount={offer.priceCents === null ? "" : formatEuro(offer.priceCents, locale)} />
+            <span className={room > 0 ? "vk-stock" : "vk-stock is-out"}>
+              {room > 0 ? t("catalog.inStockLabel") : t("catalog.outOfStock")}
+            </span>
+          </div>
+        )}
+        {pending || room <= 0 ? null : (
+          <QuantitySelector
+            value={Math.min(qty, Math.max(room, 1))}
+            min={1}
+            max={Math.max(room, 1)}
+            onChange={setQty}
+            label={t("product.quantity")}
+            decreaseLabel={t("product.decrease")}
+            increaseLabel={t("product.increase")}
+          />
+        )}
+        <PrimaryButton
+          block
+          disabled={pending || room <= 0}
+          onClick={() => {
+            if (offer.available == null) return;
+            addToCart(variant.id, qty, offer.available);
+            toast.push(t("product.added"));
+          }}
+        >
+          {pending ? t("common.pendingData") : room > 0 ? t("product.add") : t("catalog.outOfStock")}
+        </PrimaryButton>
       </div>
-      <QuantitySelector
-        value={Math.min(qty, Math.max(room, 1))}
-        min={1}
-        max={Math.max(room, 1)}
-        onChange={setQty}
-        label={t("product.quantity")}
-        decreaseLabel={t("product.decrease")}
-        increaseLabel={t("product.increase")}
-      />
-      <PrimaryButton
-        block
-        disabled={room <= 0}
-        onClick={() => {
-          if (offer.available != null) addToCart(variant.id, qty, offer.available);
-          toast.push(t("product.added"));
-        }}
-      >
-        {room > 0 ? t("product.add") : t("catalog.outOfStock")}
-      </PrimaryButton>
     </>
   );
 }

@@ -7,6 +7,7 @@ type ToastItem = {
 
 type ToastContextValue = {
   push: (message: string) => void;
+  clear: () => void;
 };
 
 const ToastContext = createContext<ToastContextValue | null>(null);
@@ -22,7 +23,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     }, 2400);
   }, []);
 
-  const value = useMemo(() => ({ push }), [push]);
+  const clear = useCallback(() => setItems([]), []);
+  const value = useMemo(() => ({ push, clear }), [push, clear]);
 
   return (
     <ToastContext.Provider value={value}>

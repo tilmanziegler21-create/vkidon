@@ -25,6 +25,8 @@ export function CatalogPage() {
   const initial = useRef(readCatalogView());
   const [view, setView] = useState<CatalogViewState>(initial.current);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const chipRow = useRef<HTMLDivElement>(null);
+  const [chipsOverflow, setChipsOverflow] = useState(false);
   const snapshot = useRef(view);
   snapshot.current = view;
   const seenFilters = useRef<string | null>(null);
@@ -84,6 +86,16 @@ export function CatalogPage() {
     Number(filters.nicotineMgPerPouch !== null) +
     Number(filters.pouchesPerCan !== null);
 
+  useEffect(() => {
+    const row = chipRow.current;
+    if (!row) return;
+    const measure = () => setChipsOverflow(row.scrollWidth > row.clientWidth + 1);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(row);
+    return () => observer.disconnect();
+  }, [catalog.items, view.category, view.inStockOnly]);
+
   const patch = (next: Partial<CatalogViewState>) => setView((current) => ({ ...current, ...next }));
 
   return (
@@ -106,26 +118,30 @@ export function CatalogPage() {
         placeholder={t("catalog.searchPlaceholder")}
         clearLabel={t("common.clear")}
       />
-      <div className="vk-chip-row">
-        <CategoryChip
-          label={t("catalog.all")}
-          selected={view.category === null}
-          onClick={() => patch({ category: null })}
-        />
-        {categoriesIn(catalog.items).map((category) => (
+      <div className="vk-filter-bar">
+        <div ref={chipRow} className={chipsOverflow ? "vk-chip-row is-overflow" : "vk-chip-row"}>
           <CategoryChip
-            key={category}
-            label={t(`catalog.category.${category}`)}
-            selected={view.category === category}
-            onClick={() => patch({ category })}
+            label={t("catalog.all")}
+            selected={view.category === null}
+            onClick={() => patch({ category: null })}
           />
-        ))}
-        <CategoryChip
-          label={t("catalog.inStock")}
-          selected={view.inStockOnly}
-          onClick={() => patch({ inStockOnly: !view.inStockOnly })}
-        />
-        <CategoryChip label={extra > 0 ? `${t("catalog.filters")} ${extra}` : t("catalog.filters")} onClick={() => setFiltersOpen(true)} />
+          {categoriesIn(catalog.items).map((category) => (
+            <CategoryChip
+              key={category}
+              label={t(`catalog.category.${category}`)}
+              selected={view.category === category}
+              onClick={() => patch({ category })}
+            />
+          ))}
+          <CategoryChip
+            label={t("catalog.inStock")}
+            selected={view.inStockOnly}
+            onClick={() => patch({ inStockOnly: !view.inStockOnly })}
+          />
+        </div>
+        <div className="vk-filter-pin">
+          <CategoryChip label={extra > 0 ? `${t("catalog.filters")} ${extra}` : t("catalog.filters")} onClick={() => setFiltersOpen(true)} />
+        </div>
       </div>
       {!catalog.loading && !catalog.error && items.length === 0 ? (
         <EmptyState title={t("catalog.emptyTitle")} text={t("catalog.emptyText")} />

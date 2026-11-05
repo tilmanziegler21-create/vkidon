@@ -9,12 +9,10 @@ import { useCityCatalog } from "../catalog/use-offers";
 import { openCategory } from "../catalog-view";
 import { FloatingSamples } from "../layout/FloatingSamples";
 import { usePreferences } from "../preferences";
-import { useShellActions } from "../shell-actions";
 
 export function HomePage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { openCity } = useShellActions();
   const cityId = usePreferences((state) => state.cityId);
   const locale = usePreferences((state) => state.locale);
   const city = CITIES[cityId];
@@ -26,9 +24,8 @@ export function HomePage() {
 
   return (
     <>
-      <section className="vk-hero" aria-label={city.name}>
+      <section className="vk-hero vk-hero-home" aria-label={city.name}>
         <div>
-          <p className="vk-wordmark">VKIDON</p>
           <h1 key={cityId} className="vk-hero-title">{city.name}</h1>
           <p>{t("home.heroText")}</p>
           <PrimaryButton
@@ -43,17 +40,6 @@ export function HomePage() {
         <img key={cityId} className="vk-mark" src={cityLogos[cityId]} alt="" width={76} height={76} />
       </section>
       <FloatingSamples />
-      <section>
-        <h2 className="vk-section-label">{t("home.cityTitle")}</h2>
-        <button type="button" className="vk-city is-current" onClick={openCity}>
-          <img className="vk-mark" src={cityLogos[cityId]} alt="" width={48} height={48} />
-          <span>
-            <span className="vk-city-name">{city.name}</span>
-            <span className="vk-city-code">{city.code}</span>
-          </span>
-          <span className="vk-city-mark">{t("home.cityChange")}</span>
-        </button>
-      </section>
       <section className="vk-stack">
         <h2 className="vk-section-label">{t("home.catalogTitle")}</h2>
         {catalog.loading ? (

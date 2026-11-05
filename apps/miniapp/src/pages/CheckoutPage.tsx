@@ -28,6 +28,7 @@ export function CheckoutPage() {
   const remote = apiEnabled();
   const [place, setPlace] = useState<string | null>(null);
   const [hours, setHours] = useState<string | null>(null);
+  const configured = Boolean(place && hours) && PREVIEW_PAYMENT_METHODS.length > 0;
 
   useEffect(() => {
     if (!remote) return;
@@ -74,6 +75,7 @@ export function CheckoutPage() {
   }
 
   const submit = () => {
+    if (!configured) return;
     if (!remote) {
       setNotice("offline");
       return;
@@ -182,9 +184,10 @@ export function CheckoutPage() {
             <p>{t("checkout.failedText")}</p>
           </div>
         ) : null}
+        {configured ? null : <p className="vk-banner">{t("checkout.notReady")}</p>}
         <PrimaryButton
           block
-          disabled={payable.length === 0 || pending || notice === "offline" || catalog.loading || catalog.error}
+          disabled={!configured || payable.length === 0 || pending || notice === "offline" || catalog.loading || catalog.error}
           onClick={submit}
         >
           {t("checkout.submit")}

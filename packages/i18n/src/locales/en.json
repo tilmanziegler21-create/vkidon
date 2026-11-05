@@ -34,7 +34,7 @@
   },
   "catalog": {
     "title": "Catalog",
-    "preview": "Sample cards for checking the screen. This is not stock and not a sale.",
+    "preview": "Demo. Not stock and not a sale.",
     "search": "Search",
     "searchPlaceholder": "Brand, line, flavour, SKU",
     "all": "All products",
@@ -80,7 +80,7 @@
     "title": "Cart",
     "emptyTitle": "Cart is empty",
     "emptyText": "Items for the selected city are stored separately and are not mixed with other cities.",
-    "preview": "Prices are samples and are counted separately for the city.",
+    "preview": "Demo. Sample prices.",
     "remove": "Remove",
     "total": "Total",
     "checkout": "Checkout",
@@ -96,6 +96,7 @@
     "timeMissing": "Available time is not configured.",
     "payment": "Payment",
     "paymentMissing": "No payment method is connected.",
+    "notReady": "Confirmation is closed until place, time, and payment are set.",
     "total": "Total",
     "submit": "Confirm",
     "notSavedTitle": "Order was not saved",
@@ -144,9 +145,9 @@
     "themeDark": "Dark",
     "themeLight": "Light",
     "supportTitle": "Support",
-    "supportText": "Order support goes through the bot: /help.",
+    "supportText": "Questions about an order can be sent to the bot with /help.",
     "notificationsTitle": "Notifications",
-    "notificationsText": "The server queues a notification. The bot sends it when a token is set. This app has no feed. A send failure does not cancel the order."
+    "notificationsText": "Order messages arrive in the bot when it is connected. This app has no separate feed."
   },
   "admin": {
     "title": "Admin",
@@ -177,6 +178,7 @@
     "confirm": "Confirm",
     "selected": "Selected",
     "notSpecified": "Not specified",
+    "pendingData": "Details pending",
     "clear": "Clear",
     "retry": "Retry"
   },

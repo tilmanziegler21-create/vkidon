@@ -80,13 +80,22 @@
   padding: 0;
   border: 0;
   min-height: 44px;
+  max-width: 100%;
   display: inline-flex;
   align-items: center;
+  gap: 4px;
   background: transparent;
   color: var(--vk-text-secondary);
   font-size: 13px;
   line-height: 1.25;
   text-align: left;
+}
+
+.vk-header-city span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .vk-mark {
@@ -341,11 +350,20 @@
   font-size: 12px;
 }
 
+.vk-pending {
+  margin: 0;
+  color: var(--vk-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
 .vk-product-foot,
 .vk-order-foot {
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 8px;
   margin-top: auto;
 }
@@ -389,6 +407,17 @@
   letter-spacing: 0.08em;
 }
 
+.vk-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.vk-filter-pin {
+  flex: none;
+}
+
 .vk-chip-row {
   display: flex;
   gap: 8px;
@@ -397,6 +426,11 @@
   overflow-x: auto;
   padding-bottom: 2px;
   scrollbar-width: none;
+}
+
+.vk-chip-row.is-overflow {
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 22px), transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 22px), transparent);
 }
 
 .vk-chip-row::-webkit-scrollbar {
@@ -666,7 +700,7 @@
   z-index: 70;
   width: min(448px, calc(100% - 32px));
   transform: translateX(-50%);
-  bottom: calc(var(--vk-inset-bottom, 0px) + var(--vk-nav-height) + 12px);
+  top: calc(var(--vk-inset-top, 0px) + 68px);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -733,11 +767,26 @@
   line-height: 1.25;
 }
 
+.vk-city-sheet .vk-city {
+  min-height: 92px;
+  padding: 12px 14px;
+  border-radius: 18px;
+}
+
+.vk-city-sheet .vk-mark {
+  width: 64px;
+  height: 64px;
+}
+
+.vk-city-sheet .vk-city[aria-pressed="true"] {
+  background: rgba(240, 19, 36, 0.08);
+}
+
 .vk-city-sheet .vk-city-name {
   font-family: var(--vk-font-display);
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
