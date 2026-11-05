@@ -1,0 +1,26 @@
+body {
+  margin: 0;
+}
+
+.vk-admin {
+  box-sizing: border-box;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.vk-admin input,
+.vk-admin select {
+  min-height: 44px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.vk-admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

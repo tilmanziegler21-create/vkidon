@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "types": ["vite/client"],
+    "paths": {
+      "@vkidon/ui": ["../../packages/ui/src/index.ts"],
+      "@vkidon/i18n": ["../../packages/i18n/src/index.ts"],
+      "@vkidon/contracts": ["../../packages/contracts/src/index.ts"],
+      "@vkidon/domain": ["../../packages/domain/src/index.ts"]
+    }
+  },
+  "include": ["src"]
+}

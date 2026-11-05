@@ -1,0 +1,9 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: vkidon
+      POSTGRES_PASSWORD: vkidon
+      POSTGRES_DB: vkidon
+    ports:
+      - "127.0.0.1:5433:5432"

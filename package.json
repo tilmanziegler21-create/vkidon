@@ -1,0 +1,16 @@
+{
+  "name": "vkidon",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "packageManager": "pnpm@10.28.2",
+  "scripts": {
+    "dev": "pnpm --filter @vkidon/miniapp dev",
+    "build": "pnpm --filter @vkidon/miniapp build",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "vitest": "^3.2.4"
+  }
+}

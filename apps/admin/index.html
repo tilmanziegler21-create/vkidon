@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>VKIDON</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem("vkidon-admin-preferences");
+          if (!raw) return;
+          var state = JSON.parse(raw);
+          if (state.theme === "light" || state.theme === "dark") document.documentElement.dataset.theme = state.theme;
+          if (state.locale) document.documentElement.lang = state.locale;
+        } catch (error) {
+          /* keep the default theme */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
