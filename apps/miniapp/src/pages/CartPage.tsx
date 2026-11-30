@@ -1,9 +1,12 @@
 import { formatEuro, quoteOffers } from "@vkidon/domain";
 import { EmptyState, ErrorState, PriceDisplay, PrimaryButton, ProductImage, QuantitySelector, SecondaryButton, Skeleton } from "@vkidon/ui";
+import { ArrowRight, ShoppingBag } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
-import { productImage } from "../catalog/images";
+import { cityLogos } from "../brand";
+import { productImage, productTone } from "../catalog/images";
 import { useCityCatalog } from "../catalog/use-offers";
+import { CartEmptyVisual } from "../layout/EmptyVisuals";
 import { usePreferences } from "../preferences";
 
 export function CartPage() {
@@ -19,9 +22,24 @@ export function CartPage() {
 
   return (
     <>
-      <h1 className="vk-page-title">{t("cart.title")}</h1>
+      <div className="vk-page-head-row">
+        <h1 className="vk-page-title">{t("cart.title")}</h1>
+        {lines.length > 0 && catalog.preview ? <p className="vk-banner">{t("cart.preview")}</p> : null}
+      </div>
       {lines.length === 0 ? (
-        <EmptyState title={t("cart.emptyTitle")} text={t("cart.emptyText")} />
+        <EmptyState
+          centered
+          visual={<CartEmptyVisual logoSrc={cityLogos[cityId]} />}
+          title={t("cart.emptyTitle")}
+          text={t("cart.emptyText")}
+          action={
+            <PrimaryButton block onClick={() => navigate("/catalog")}>
+              <ShoppingBag size={17} strokeWidth={1.9} aria-hidden="true" />
+              <span>{t("home.openCatalog")}</span>
+              <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+            </PrimaryButton>
+          }
+        />
       ) : catalog.loading ? (
         <Skeleton height="160px" />
       ) : catalog.error ? (
@@ -33,7 +51,6 @@ export function CartPage() {
         />
       ) : (
         <>
-          {catalog.preview ? <p className="vk-banner">{t("cart.preview")}</p> : null}
           <div className="vk-stack">
             {lines.map((line) => {
               const item = catalog.items.find((entry) => entry.variant.id === line.variantId) ?? null;
@@ -41,16 +58,19 @@ export function CartPage() {
               const title = item?.variant.line ?? line.variantId;
               const stock = item?.offer.available;
               const max = stock != null && stock > 0 ? stock : line.qty;
+              const tone = item ? productTone(item.variant) : "graphite";
               return (
                 <article key={line.variantId} className="vk-line">
                   <div className="vk-line-main">
-                    <div className="vk-line-image">
+                    <div className="vk-line-image" data-tone={tone}>
                       <ProductImage src={item ? productImage(item.variant.id) : null} alt="" emptyLabel={t("common.notSpecified")} />
                     </div>
                     <div className="vk-line-copy">
                       <p className="vk-product-brand">{item?.variant.brand ?? t("common.notSpecified")}</p>
                       <h2 className="vk-product-line">{title}</h2>
-                      <p className="vk-product-variant">{item?.variant.name ?? line.variantId}</p>
+                      {item && item.variant.name !== title ? (
+                        <p className="vk-product-variant">{item.variant.name}</p>
+                      ) : null}
                       {row?.purchasable && row.unitCents !== null ? (
                         <p className="vk-muted">
                           {formatEuro(row.unitCents, locale)} × {line.qty}

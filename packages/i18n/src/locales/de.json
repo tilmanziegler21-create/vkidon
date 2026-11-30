@@ -34,6 +34,7 @@
   },
   "catalog": {
     "title": "Katalog",
+    "subtitle": "Nikotinbeutel · Bestand nach Stadt",
     "preview": "Demo. Kein Lager und kein Verkauf.",
     "search": "Suche",
     "searchPlaceholder": "Marke, Linie, Geschmack, SKU",
@@ -124,7 +125,9 @@
     "loadErrorTitle": "Bestellungen wurden nicht geladen",
     "loadErrorText": "Bitte erneut versuchen. Der Verlauf wird nicht ersetzt.",
     "back": "Zu den Bestellungen",
-    "total": "Summe",
+    "cardTitle": "Bestellung {{number}}",
+    "itemsCount": "Artikel",
+    "total": "Gesamt",
     "status": {
       "CREATED": "Erstellt",
       "CONFIRMED": "Bestätigt",

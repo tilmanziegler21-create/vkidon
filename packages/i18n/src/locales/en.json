@@ -34,6 +34,7 @@
   },
   "catalog": {
     "title": "Catalog",
+    "subtitle": "Nicotine pouches · Stock by city",
     "preview": "Demo. Not stock and not a sale.",
     "search": "Search",
     "searchPlaceholder": "Brand, line, flavour, SKU",
@@ -124,6 +125,8 @@
     "loadErrorTitle": "Orders did not load",
     "loadErrorText": "Try the request again. History is not substituted.",
     "back": "To orders",
+    "cardTitle": "Order {{number}}",
+    "itemsCount": "Items",
     "total": "Total",
     "status": {
       "CREATED": "Created",

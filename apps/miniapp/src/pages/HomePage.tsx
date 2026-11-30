@@ -1,5 +1,6 @@
 import { CITIES, categoriesIn, type ProductCategory } from "@vkidon/domain";
 import { CategoryChip, EmptyState, ErrorState, PrimaryButton, Skeleton } from "@vkidon/ui";
+import { ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
@@ -26,7 +27,9 @@ export function HomePage() {
     <>
       <section className="vk-hero vk-hero-home" aria-label={city.name}>
         <div>
-          <h1 key={cityId} className="vk-hero-title">{city.name}</h1>
+          <h1 key={cityId} className="vk-hero-title">
+            {city.name}
+          </h1>
           <p>{t("home.heroText")}</p>
           <PrimaryButton
             onClick={() => {
@@ -34,14 +37,18 @@ export function HomePage() {
               navigate("/catalog");
             }}
           >
-            {t("home.openCatalog")}
+            <span>{t("home.openCatalog")}</span>
+            <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
           </PrimaryButton>
         </div>
-        <img key={cityId} className="vk-mark" src={cityLogos[cityId]} alt="" width={76} height={76} />
+        <img key={cityId} className="vk-mark" src={cityLogos[cityId]} alt="" width={54} height={54} />
       </section>
       <FloatingSamples />
       <section className="vk-stack">
-        <h2 className="vk-section-label">{t("home.catalogTitle")}</h2>
+        <div className="vk-section-head">
+          <h2 className="vk-section-label">{t("home.catalogTitle")}</h2>
+          {catalog.preview ? <p className="vk-banner">{t("catalog.preview")}</p> : null}
+        </div>
         {catalog.loading ? (
           <Skeleton height="180px" />
         ) : catalog.error ? (
@@ -55,7 +62,6 @@ export function HomePage() {
           <EmptyState title={t("home.catalogEmptyTitle")} text={t("home.catalogEmptyText")} />
         ) : (
           <>
-            {catalog.preview ? <p className="vk-banner">{t("catalog.preview")}</p> : null}
             <div className="vk-chip-row">
               <CategoryChip label={t("catalog.all")} selected={selected === null} onClick={() => setCategory(null)} />
               {categories.map((item) => (

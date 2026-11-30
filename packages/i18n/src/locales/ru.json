@@ -34,6 +34,7 @@
   },
   "catalog": {
     "title": "Каталог",
+    "subtitle": "Никотиновые паучи · Наличие по городу",
     "preview": "Демо. Не склад и не продажа.",
     "search": "Поиск",
     "searchPlaceholder": "Бренд, линейка, вкус, SKU",
@@ -124,6 +125,8 @@
     "loadErrorTitle": "Заказы не загрузились",
     "loadErrorText": "Повторите запрос. История не подставляется.",
     "back": "К заказам",
+    "cardTitle": "Заказ {{number}}",
+    "itemsCount": "Позиций",
     "total": "Итого",
     "status": {
       "CREATED": "Создан",

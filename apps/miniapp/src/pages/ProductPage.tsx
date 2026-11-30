@@ -4,7 +4,7 @@ import { ChevronLeft } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router";
-import { productImage } from "../catalog/images";
+import { productImage, productTone } from "../catalog/images";
 import { useCityCatalog } from "../catalog/use-offers";
 import { usePreferences } from "../preferences";
 
@@ -64,6 +64,7 @@ export function ProductPage() {
 
   const { variant, offer } = item;
   const pending = offer.priceCents === null || offer.available === null;
+  const tone = productTone(variant);
   const rows = [
     variant.nicotineMgPerPouch === null
       ? null
@@ -82,9 +83,11 @@ export function ProductPage() {
 
   return (
     <>
-      <BackButton label={t("product.back")} onClick={() => navigate("/catalog")} />
-      {catalog.preview ? <p className="vk-banner">{t("catalog.preview")}</p> : null}
-      <div className="vk-product-hero">
+      <div className="vk-subbar">
+        <BackButton label={t("product.back")} onClick={() => navigate("/catalog")} />
+        {catalog.preview ? <p className="vk-banner">{t("catalog.preview")}</p> : null}
+      </div>
+      <div className="vk-product-hero" data-tone={tone}>
         <ProductImage src={productImage(variant.id)} alt={variant.brand} emptyLabel={t("common.notSpecified")} />
       </div>
       <div>
@@ -92,7 +95,7 @@ export function ProductPage() {
         <h1 className="vk-page-title">{variant.line}</h1>
         {variant.name !== variant.line ? <p className="vk-product-variant">{variant.name}</p> : null}
       </div>
-      <dl className="vk-specs">
+      <dl className="vk-specs vk-specs-card">
         {rows.map((row) => (
           <div key={row.label}>
             <dt>{row.label}</dt>

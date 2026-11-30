@@ -9,6 +9,7 @@ import {
   type CityOffer,
 } from "@vkidon/domain";
 import { BottomSheet, CategoryChip, EmptyState, ErrorState, SearchField, SecondaryButton, Skeleton } from "@vkidon/ui";
+import { SlidersHorizontal } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
@@ -100,8 +101,13 @@ export function CatalogPage() {
 
   return (
     <>
-      <h1 className="vk-page-title">{t("catalog.title")}</h1>
-      {catalog.preview ? <p className="vk-banner">{t("catalog.preview")}</p> : null}
+      <div className="vk-page-head">
+        <div className="vk-page-head-row">
+          <h1 className="vk-page-title">{t("catalog.title")}</h1>
+          {catalog.preview ? <p className="vk-banner">{t("catalog.preview")}</p> : null}
+        </div>
+        <p className="vk-page-sub">{t("catalog.subtitle")}</p>
+      </div>
       {catalog.loading ? <Skeleton height="180px" /> : null}
       {catalog.error ? (
         <ErrorState
@@ -140,7 +146,15 @@ export function CatalogPage() {
           />
         </div>
         <div className="vk-filter-pin">
-          <CategoryChip label={extra > 0 ? `${t("catalog.filters")} ${extra}` : t("catalog.filters")} onClick={() => setFiltersOpen(true)} />
+          <button
+            type="button"
+            className="vk-chip vk-filter-trigger"
+            aria-pressed={extra > 0}
+            onClick={() => setFiltersOpen(true)}
+          >
+            <SlidersHorizontal size={14} strokeWidth={1.9} aria-hidden="true" />
+            <span>{extra > 0 ? `${t("catalog.filters")} ${extra}` : t("catalog.filters")}</span>
+          </button>
         </div>
       </div>
       {!catalog.loading && !catalog.error && items.length === 0 ? (

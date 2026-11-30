@@ -1,4 +1,5 @@
 import { CITIES } from "@vkidon/domain";
+import { Bell, ChevronRight, Globe, Headset, MapPin, Send, SunMoon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { usePreferences } from "../preferences";
 import { useShellActions } from "../shell-actions";
@@ -26,7 +27,7 @@ export function ProfilePage() {
               {name.slice(0, 1)}
             </span>
           )}
-          <span>
+          <span className="vk-profile-meta">
             <span className="vk-city-name">{name}</span>
             {user.username ? <span className="vk-city-code">@{user.username}</span> : null}
           </span>
@@ -35,30 +36,64 @@ export function ProfilePage() {
         <EmptyProfile />
       )}
       <div className="vk-stack">
-        <button type="button" className="vk-row" onClick={openCity}>
-          <span>{t("profile.city")}</span>
-          <strong>{CITIES[cityId].name}</strong>
+        <button type="button" className="vk-row vk-setting-row" onClick={openCity}>
+          <span className="vk-setting-lead">
+            <span className="vk-row-icon" aria-hidden="true">
+              <MapPin size={16} strokeWidth={1.9} />
+            </span>
+            <span>{t("profile.city")}</span>
+          </span>
+          <span className="vk-setting-trail">
+            <strong>{CITIES[cityId].name}</strong>
+            <ChevronRight size={16} strokeWidth={1.9} aria-hidden="true" />
+          </span>
         </button>
-        <button type="button" className="vk-row" onClick={openLanguage}>
-          <span>{t("profile.language")}</span>
-          <strong>{t(`language.${locale}`)}</strong>
+        <button type="button" className="vk-row vk-setting-row" onClick={openLanguage}>
+          <span className="vk-setting-lead">
+            <span className="vk-row-icon" aria-hidden="true">
+              <Globe size={16} strokeWidth={1.9} />
+            </span>
+            <span>{t("profile.language")}</span>
+          </span>
+          <span className="vk-setting-trail">
+            <strong>{t(`language.${locale}`)}</strong>
+            <ChevronRight size={16} strokeWidth={1.9} aria-hidden="true" />
+          </span>
         </button>
         <button
           type="button"
-          className="vk-row"
+          className="vk-row vk-setting-row"
           onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
         >
-          <span>{t("profile.theme")}</span>
-          <strong>{theme === "dark" ? t("profile.themeDark") : t("profile.themeLight")}</strong>
+          <span className="vk-setting-lead">
+            <span className="vk-row-icon" aria-hidden="true">
+              <SunMoon size={16} strokeWidth={1.9} />
+            </span>
+            <span>{t("profile.theme")}</span>
+          </span>
+          <span className="vk-setting-trail">
+            <strong>{theme === "dark" ? t("profile.themeDark") : t("profile.themeLight")}</strong>
+            <ChevronRight size={16} strokeWidth={1.9} aria-hidden="true" />
+          </span>
         </button>
       </div>
-      <section className="vk-static">
-        <h2>{t("profile.supportTitle")}</h2>
-        <p>{t("profile.supportText")}</p>
+      <section className="vk-static vk-info-card">
+        <span className="vk-info-icon" aria-hidden="true">
+          <Headset size={18} strokeWidth={1.85} />
+        </span>
+        <div>
+          <h2>{t("profile.supportTitle")}</h2>
+          <p>{t("profile.supportText")}</p>
+        </div>
       </section>
-      <section className="vk-static">
-        <h2>{t("profile.notificationsTitle")}</h2>
-        <p>{t("profile.notificationsText")}</p>
+      <section className="vk-static vk-info-card">
+        <span className="vk-info-icon" aria-hidden="true">
+          <Bell size={18} strokeWidth={1.85} />
+        </span>
+        <div>
+          <h2>{t("profile.notificationsTitle")}</h2>
+          <p>{t("profile.notificationsText")}</p>
+        </div>
       </section>
     </>
   );
@@ -67,9 +102,14 @@ export function ProfilePage() {
 function EmptyProfile() {
   const { t } = useTranslation();
   return (
-    <section className="vk-static">
-      <h2>{t("profile.telegramMissingTitle")}</h2>
-      <p>{t("profile.telegramMissingText")}</p>
+    <section className="vk-static vk-info-card is-ice">
+      <span className="vk-info-icon is-ice" aria-hidden="true">
+        <Send size={18} strokeWidth={1.85} />
+      </span>
+      <div>
+        <h2>{t("profile.telegramMissingTitle")}</h2>
+        <p>{t("profile.telegramMissingText")}</p>
+      </div>
     </section>
   );
 }

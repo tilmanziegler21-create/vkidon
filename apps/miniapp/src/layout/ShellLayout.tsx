@@ -37,12 +37,12 @@ export function ShellLayout() {
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
     document.documentElement.lang = locale;
+    const background = theme === "light" ? "#F1F3F6" : "#050608";
     const meta = document.querySelector('meta[name="theme-color"]');
-    meta?.setAttribute("content", theme === "light" ? "#F3F2F4" : "#050506");
+    meta?.setAttribute("content", background);
     void i18n.changeLanguage(locale);
     const app = telegramWebApp();
     if (!isTelegramMiniApp(app)) return;
-    const background = theme === "light" ? "#F3F2F4" : "#050506";
     app.setHeaderColor?.(background);
     app.setBackgroundColor?.(background);
   }, [theme, locale]);

@@ -3,6 +3,8 @@ import citrus from "../assets/float/citrus.webp";
 import mint from "../assets/float/mint.webp";
 import garant from "../assets/products/garant.webp";
 
+export type ProductTone = "mint" | "berry" | "citrus" | "graphite";
+
 const IMAGES: Record<string, string> = {
   "sample-mint": mint,
   "sample-berry": berry,
@@ -12,4 +14,12 @@ const IMAGES: Record<string, string> = {
 
 export function productImage(variantId: string): string | null {
   return IMAGES[variantId] ?? null;
+}
+
+export function productTone(variant: { id: string; flavor: string | null; name: string }): ProductTone {
+  const probe = `${variant.id} ${variant.flavor ?? ""} ${variant.name}`.toLowerCase();
+  if (probe.includes("mint")) return "mint";
+  if (probe.includes("berry")) return "berry";
+  if (probe.includes("citrus")) return "citrus";
+  return "graphite";
 }
