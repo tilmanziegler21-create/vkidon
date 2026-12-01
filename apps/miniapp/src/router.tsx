@@ -7,12 +7,16 @@ import { DesignPage } from "./pages/DesignPage";
 import { HomePage } from "./pages/HomePage";
 import { OrderDetailPage } from "./pages/OrderDetailPage";
 import { OrdersPage } from "./pages/OrdersPage";
+import { BundlesPage } from "./pages/BundlesPage";
 import { ProductPage } from "./pages/ProductPage";
 import { ProfilePage } from "./pages/ProfilePage";
+import { TastePage } from "./pages/TastePage";
 
 const routes: RouteObject[] = [
   { index: true, element: <HomePage /> },
   { path: "catalog", element: <CatalogPage /> },
+  { path: "bundles", element: <BundlesPage /> },
+  { path: "taste", element: <TastePage /> },
   { path: "product/:variantId", element: <ProductPage /> },
   { path: "cart", element: <CartPage /> },
   { path: "checkout", element: <CheckoutPage /> },

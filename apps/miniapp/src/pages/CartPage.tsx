@@ -1,4 +1,4 @@
-import { formatEuro, quoteOffers } from "@vkidon/domain";
+import { formatEuro } from "@vkidon/domain";
 import { EmptyState, ErrorState, PriceDisplay, PrimaryButton, ProductImage, QuantitySelector, SecondaryButton, Skeleton } from "@vkidon/ui";
 import { ArrowRight, ShoppingBag } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -8,6 +8,7 @@ import { productImage, productTone } from "../catalog/images";
 import { useCityCatalog } from "../catalog/use-offers";
 import { CartEmptyVisual } from "../layout/EmptyVisuals";
 import { usePreferences } from "../preferences";
+import { quoteTinOffers } from "../storefront/quote";
 
 export function CartPage() {
   const { t } = useTranslation();
@@ -17,7 +18,7 @@ export function CartPage() {
   const lines = usePreferences((state) => state.carts[cityId]);
   const setQty = usePreferences((state) => state.setQty);
   const catalog = useCityCatalog(cityId);
-  const quote = quoteOffers(catalog.items, lines);
+  const quote = quoteTinOffers(catalog.items, lines);
   const payable = !catalog.loading && !catalog.error && quote.rows.some((row) => row.purchasable);
 
   return (

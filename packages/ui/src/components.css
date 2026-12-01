@@ -128,7 +128,7 @@
 .vk-nav {
   flex: none;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
   min-height: var(--vk-nav-height);
   padding-bottom: var(--vk-inset-bottom, 0px);
   border-top: 1px solid var(--vk-border);

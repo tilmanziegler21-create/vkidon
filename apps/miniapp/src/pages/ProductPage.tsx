@@ -7,6 +7,8 @@ import { useNavigate, useParams } from "react-router";
 import { productImage, productTone } from "../catalog/images";
 import { useCityCatalog } from "../catalog/use-offers";
 import { usePreferences } from "../preferences";
+import { tinById } from "../storefront/tins";
+import { TinProduct } from "./TinProduct";
 
 export function ProductPage() {
   const { t } = useTranslation();
@@ -19,6 +21,7 @@ export function ProductPage() {
   const lines = usePreferences((state) => state.carts[cityId]);
   const addToCart = usePreferences((state) => state.addToCart);
   const catalog = useCityCatalog(cityId);
+  const tin = tinById(variantId);
   const item = catalog.items.find((entry) => entry.variant.id === variantId) ?? null;
   const current = lines.find((line) => line.variantId === variantId)?.qty ?? 0;
   const room = item?.offer.available == null ? 0 : Math.max(0, item.offer.available - current);
@@ -29,6 +32,8 @@ export function ProductPage() {
     const main = document.querySelector(".vk-shell-main");
     if (main instanceof HTMLElement) main.scrollTop = 0;
   }, [variantId, cityId]);
+
+  if (tin) return <TinProduct key={tin.id} tin={tin} />;
 
   if (catalog.loading) {
     return (

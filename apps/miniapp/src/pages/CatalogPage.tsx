@@ -12,7 +12,7 @@ import { BottomSheet, CategoryChip, EmptyState, ErrorState, SearchField, Seconda
 import { SlidersHorizontal } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router";
+import { useNavigate, useSearchParams } from "react-router";
 import { OfferCard } from "../catalog/OfferCard";
 import { useCityCatalog } from "../catalog/use-offers";
 import { readCatalogView, shellMain, writeCatalogView, type CatalogViewState } from "../catalog-view";
@@ -21,6 +21,8 @@ import { usePreferences } from "../preferences";
 export function CatalogPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const pack = searchParams.get("pack");
   const cityId = usePreferences((state) => state.cityId);
   const locale = usePreferences((state) => state.locale);
   const initial = useRef(readCatalogView());
@@ -172,7 +174,7 @@ export function CatalogPage() {
               onOpen={() => {
                 const main = shellMain();
                 writeCatalogView({ ...snapshot.current, scrollTop: main ? main.scrollTop : 0 });
-                navigate(`/product/${item.variant.id}`);
+                navigate(pack ? `/product/${item.variant.id}?pack=${pack}` : `/product/${item.variant.id}`);
               }}
             />
           ))}

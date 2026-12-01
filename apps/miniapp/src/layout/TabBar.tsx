@@ -1,6 +1,6 @@
 import { cartCount } from "@vkidon/domain";
 import { BottomNavigation } from "@vkidon/ui";
-import { ClipboardList, House, LayoutGrid, ShoppingBag, UserRound } from "lucide-react";
+import { House, Layers, ShoppingBag, UserRound } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router";
 import { usePreferences } from "../preferences";
@@ -17,11 +17,11 @@ export function TabBar() {
   const items = [
     { id: "home", to: "/", label: t("nav.home"), icon: <House {...iconProps} />, active: current === "/" },
     {
-      id: "catalog",
-      to: "/catalog",
-      label: t("nav.catalog"),
-      icon: <LayoutGrid {...iconProps} />,
-      active: current.startsWith("/catalog"),
+      id: "bundles",
+      to: "/bundles",
+      label: t("nav.bundles"),
+      icon: <Layers {...iconProps} />,
+      active: current.startsWith("/bundles"),
     },
     {
       id: "cart",
@@ -30,13 +30,6 @@ export function TabBar() {
       icon: <ShoppingBag {...iconProps} />,
       active: current.startsWith("/cart"),
       badge: count,
-    },
-    {
-      id: "orders",
-      to: "/orders",
-      label: t("nav.orders"),
-      icon: <ClipboardList {...iconProps} />,
-      active: current.startsWith("/orders"),
     },
     {
       id: "profile",

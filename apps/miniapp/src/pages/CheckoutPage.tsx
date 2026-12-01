@@ -1,4 +1,4 @@
-import { CITIES, PREVIEW_PAYMENT_METHODS, formatEuro, fulfillmentForCity, quoteOffers } from "@vkidon/domain";
+import { CITIES, PREVIEW_PAYMENT_METHODS, formatEuro, fulfillmentForCity } from "@vkidon/domain";
 import { EmptyState, ErrorState, PriceDisplay, PrimaryButton, SecondaryButton } from "@vkidon/ui";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -7,6 +7,7 @@ import { ApiClientError, apiEnabled, createOrder, fetchCities } from "../api";
 import { useCityCatalog } from "../catalog/use-offers";
 import { usePreferences } from "../preferences";
 import { useSession } from "../session";
+import { quoteTinOffers } from "../storefront/quote";
 
 export function CheckoutPage() {
   const { t } = useTranslation();
@@ -17,7 +18,7 @@ export function CheckoutPage() {
   const clearCity = usePreferences((state) => state.clearCity);
   const catalog = useCityCatalog(cityId);
   const token = useSession();
-  const quote = quoteOffers(catalog.items, lines);
+  const quote = quoteTinOffers(catalog.items, lines);
   const methods = fulfillmentForCity(cityId);
   const [method, setMethod] = useState(methods[0] ?? "pickup");
   const [notice, setNotice] = useState<"offline" | "session" | "stock" | "failed" | null>(null);

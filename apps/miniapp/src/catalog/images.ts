@@ -2,6 +2,7 @@ import berry from "../assets/float/berry.webp";
 import citrus from "../assets/float/citrus.webp";
 import mint from "../assets/float/mint.webp";
 import garant from "../assets/products/garant.webp";
+import { tinImage } from "../storefront/tins";
 
 export type ProductTone = "mint" | "berry" | "citrus" | "graphite";
 
@@ -13,7 +14,7 @@ const IMAGES: Record<string, string> = {
 };
 
 export function productImage(variantId: string): string | null {
-  return IMAGES[variantId] ?? null;
+  return tinImage(variantId) ?? IMAGES[variantId] ?? null;
 }
 
 export function productTone(variant: { id: string; flavor: string | null; name: string }): ProductTone {
